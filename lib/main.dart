@@ -33,17 +33,20 @@ class _TelaPerfilState extends State<TelaPerfil> {
 
   // Função para tirar foto com a câmera
   Future<void> tirarFoto() async {
-    final picker = ImagePicker();
+  final picker = ImagePicker();
+  try {
     final imagem = await picker.pickImage(
       source: ImageSource.camera,
     );
-
     if (imagem != null) {
       setState(() {
         foto = File(imagem.path);
       });
     }
+  } catch (e) {
+    ('Erro ao abrir câmera: $e');
   }
+}
 
   // Função para escolher foto da galeria
   Future<void> escolherDaGaleria() async {
